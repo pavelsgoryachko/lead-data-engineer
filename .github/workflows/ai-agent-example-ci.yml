@@ -1,0 +1,46 @@
+# Live CI for ai-agent-learning/example-agent inside THIS repository.
+# Runs only when the example changes. The full multi-stage pipeline meant for a
+# standalone repo is in ai-agent-learning/example-agent/.github/workflows/.
+name: AI agent example - CI
+
+on:
+  pull_request:
+    paths: ["ai-agent-learning/example-agent/**", ".github/workflows/ai-agent-example-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["ai-agent-learning/example-agent/**", ".github/workflows/ai-agent-example-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-agent-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ai-agent-learning/example-agent
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Format check
+        run: ruff format --check .
+      - name: Lint
+        run: ruff check --output-format=github .
+      - name: Type check
+        run: mypy
+      - name: Unit tests + coverage gate
+        run: pytest

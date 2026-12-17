@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "data-quality-agent"
+version = "0.1.0"
+description = "Learning example: a small Claude agent that checks CSV data quality."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["anthropic>=2.22"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "mypy>=1.11", "ruff>=0.17", "pre-commit>=4"]
+
+[project.scripts]
+dq-agent = "data_quality_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/data_quality_agent"]
+
+# ---- formatter + linter (one tool: Ruff) ----------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade,
+# S bandit (security), SIM simplify, C90 complexity, N naming, RUF ruff-specific
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "C90", "N", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+# ---- type checker ---------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+# ---- tests + coverage gate ------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=data_quality_agent --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+branch = true
+omit = ["*/__main__.py"]

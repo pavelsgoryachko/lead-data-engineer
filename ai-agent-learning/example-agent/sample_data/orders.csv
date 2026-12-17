@@ -1,0 +1,9 @@
+order_id,customer_id,order_date,amount,status
+1001,C01,2026-11-01,120.50,shipped
+1002,C02,2026-11-01,75.00,shipped
+1003,C03,2026-11-02,,pending
+1004,C01,2026-11-02,310.20,shipped
+1004,C01,2026-11-02,310.20,shipped
+1005,,2026-11-03,42.10,cancelled
+1006,C04,2026-11-03,-15.00,refunded
+1007,C05,2026-11-04,88.80,SHIPPED

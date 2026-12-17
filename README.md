@@ -66,3 +66,7 @@ Language used to manage data.
 
 
 
+
+
+## AI agents (Claude Code)
+Learning path for using and building AI agents, with a CI/CD pipeline, code review and PR flow: [ai-agent-learning/](ai-agent-learning/README.md)
