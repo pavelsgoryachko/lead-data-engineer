@@ -1,0 +1,50 @@
+# Local quality gate: runs on every `git commit` (after `pre-commit install`).
+# The same checks run again in CI, so nothing slips through if a hook is skipped.
+# Update pinned versions with: pre-commit autoupdate
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  # 1. Hygiene: cheap, generic file checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  # 2. Secrets: block API keys / tokens before they reach git history
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # 3. Formatting + linting (Ruff replaces black, isort, flake8, pyupgrade, bandit-lite)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # 4. Types + tests use the project's own virtualenv (language: system),
+  #    so they see exactly the dependencies CI installs.
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict)
+        entry: mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pytest
+        name: pytest (unit tests + coverage gate)
+        entry: pytest -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]   # tests on push keeps commits fast
