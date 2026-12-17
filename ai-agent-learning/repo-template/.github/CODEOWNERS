@@ -1,0 +1,8 @@
+# Owners must approve PRs touching these paths (enable "Require review from Code Owners").
+# Replace the placeholders with your GitHub users or teams.
+*                   @your-org/your-team
+/.github/           @your-org/platform-team
+/.claude/           @your-org/platform-team
+/AGENTS.md          @your-org/platform-team
+/CLAUDE.md          @your-org/platform-team
+/docs/adr/          @your-org/architects
