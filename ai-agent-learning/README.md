@@ -20,6 +20,7 @@ runnable [`example-agent/`](example-agent/) project.
 | 3 | [CI/CD pipeline on GitHub](03-ci-cd-pipeline.md) | pre-commit, formatting, linting, type checks, unit tests, coverage, build |
 | 4 | [Code review](04-code-review.md) | AI review with Claude, human review checklist, quality and patterns |
 | 5 | [Pull request & merge](05-pull-request.md) | Branching, PR template, branch protection, merge strategy |
+| 6 | [Organizing a repo for AI agents](06-repo-template-guide.md) | AGENTS.md/CLAUDE.md, rules, skills, subagents, hooks, GitHub setup; uses [`repo-template/`](repo-template/) |
 
 ## The pipeline at a glance
 
@@ -57,7 +58,8 @@ flowchart LR
 ```text
 ai-agent-learning/
 ├── README.md                  # this file
-├── 00-learning-path.md ... 05-pull-request.md
+├── 00-learning-path.md ... 06-repo-template-guide.md
+├── repo-template/             # copy-ready skeleton for a new AI-agent-friendly repository
 └── example-agent/             # runnable project; copy it to a new repo to practise
     ├── CLAUDE.md              # project memory for Claude Code
     ├── REVIEW.md              # rules for AI code review

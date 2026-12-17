@@ -1,0 +1,27 @@
+# AI security review of the PR diff (Anthropic's official action).
+# Source: https://github.com/anthropics/claude-code-security-review
+# Note: not hardened against prompt injection - run it only on trusted PRs
+# (it skips fork PRs here because secrets are not available to them anyway).
+name: Claude Security Review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  security:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: anthropics/claude-code-security-review@main
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

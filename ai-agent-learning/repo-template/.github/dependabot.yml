@@ -1,0 +1,14 @@
+# Keeps dependencies and GitHub Actions up to date with weekly PRs.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ["pytest*", "mypy", "ruff", "pre-commit"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

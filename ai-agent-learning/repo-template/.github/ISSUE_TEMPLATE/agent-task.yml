@@ -1,0 +1,35 @@
+name: Agent-ready task
+description: A task scoped so a person or an AI agent (e.g. "@claude implement this") can complete it
+labels: [agent-ready]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write it like a ticket for a new teammate: the agent only knows what is written here and in the repo.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Relevant files, spec (docs/specs/...), ADRs, links, examples.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements, ideally each one a test.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] `pytest tests/test_x.py` passes
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope / constraints
+      description: What must NOT change (APIs, files, dependencies, performance limits).
